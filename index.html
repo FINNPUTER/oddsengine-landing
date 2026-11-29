@@ -383,7 +383,39 @@ footer a{color:var(--dim);display:inline-block;padding:10px 2px}
 /* Reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.3,1)}
 .rv.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.40s}.d6{transition-delay:.48s}
+/* ── Seit Landing v3: Other AI answers. Your Engine acts. ── */
+section.why{position:relative;padding:110px 0 100px}
+.why .sub{font-size:clamp(17px,2vw,20px);color:var(--dim);max-width:640px;margin:0 0 40px}
+.why h2{max-width:900px}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.spot{position:relative;min-width:0;overflow:hidden;padding:28px 26px 26px;border-radius:24px;background:var(--card);border:1px solid var(--line);
+  --mx:50%;--my:0%;transition:border-color .3s ease,transform .3s ease}
+.spot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(74,163,255,.16),transparent 60%)}
+body.torch .spot::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(34,240,138,.14),transparent 60%)}
+.spot:hover{border-color:rgba(255,255,255,.2)}
+.spot:hover::before,.spot.lit::before{opacity:1}
+.spot .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.spot .n{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--blue2)}
+body.torch .spot .n{color:#7dffc4}
+.spot h3{font-family:var(--disp);font-weight:800;font-size:clamp(21px,2.2vw,26px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.spot p{margin:0;color:var(--dim);font-size:16px;line-height:1.55}
+.lv{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:#22f08a;padding:5px 10px;border-radius:999px;background:rgba(34,240,138,.08);border:1px solid rgba(34,240,138,.25)}
+.lv i{width:7px;height:7px;border-radius:50%;background:#22f08a;box-shadow:0 0 10px #22f08a;animation:blink 1.6s ease-in-out infinite}
+.lv[hidden]{display:none}
+.soon{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);
+  padding:4px 10px;border-radius:999px;background:rgba(255,181,71,.08);border:1px solid rgba(255,181,71,.25)}
+.wfoot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:22px;padding:22px 26px;border-radius:24px;
+  background:linear-gradient(180deg,rgba(74,163,255,.06),transparent 70%),var(--card);border:1px solid var(--line)}
+body.torch .wfoot{background:linear-gradient(180deg,rgba(34,240,138,.06),transparent 70%),var(--card)}
+.wfoot p{margin:0;color:var(--dim);font-size:16px;max-width:62ch;min-width:0}
+.wfoot p b{color:var(--tx);font-weight:600}
+@media (max-width:760px){section.why{padding:72px 0 64px}.wgrid{grid-template-columns:minmax(0,1fr);gap:12px}.spot{padding:22px 20px}
+  .why .sub{margin-bottom:28px}.wfoot{padding:20px}.wfoot .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.spot::before{transition:none}}
+
 
 /* Click spark */
 .spark{position:fixed;z-index:999;pointer-events:none;width:6px;height:6px;border-radius:2px;background:var(--blue2);box-shadow:0 0 10px var(--blue2)}
@@ -547,6 +579,42 @@ body.has-auto .tiers{grid-template-columns:repeat(4,minmax(0,1fr))}
         <div class="stat"><div class="v" id="sScored">0</div><div class="k">Signals scored</div></div>
         <div class="stat"><div class="v" id="sHit">0%</div><div class="k">Hit rate, fixed rules</div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY YOUR ENGINE (seit Landing v3) -->
+<section class="why" id="why" aria-label="Why Your Engine">
+  <div class="wrap">
+    <div class="chnum rv">YOUR ENGINE</div>
+    <h2 class="rv d1">Other AI answers.<br><span class="shiny">Your Engine acts.</span></h2>
+    <p class="sub rv d2">A chat window waits for you to ask. Your Engine works while you're busy, reaches out when it matters and gets real things done.</p>
+    <div class="wgrid">
+      <article class="spot rv d2">
+        <div class="top"><span class="n">01</span><span class="lv" data-live="engine,guard,deals" hidden><i></i>Live</span></div>
+        <h3>It reaches out first.</h3>
+        <p>Morning briefing, Wallet Guard alerts, deals and codes the moment they drop.</p>
+      </article>
+      <article class="spot rv d3">
+        <div class="top"><span class="n">02</span><span class="lv" data-live="engine,shop" hidden><i></i>Live</span></div>
+        <h3>It gets things done.</h3>
+        <p>Buys gift cards by text, watches websites for you, reminds you.<span id="whyCalls" style="display:none"> Calls you when it matters.</span></p>
+        <span class="soon" id="whySoon">Phone calls: coming soon</span>
+      </article>
+      <article class="spot rv d4">
+        <div class="top"><span class="n">03</span><span class="lv" data-live="ai" hidden><i></i>Live</span></div>
+        <h3>Every model in one chat.</h3>
+        <p>Claude, GPT, Gemini, Grok and hundreds more. Switch with one tap.</p>
+      </article>
+      <article class="spot rv d5">
+        <div class="top"><span class="n">04</span><span class="lv" data-live="media,ai3d,clips" hidden><i></i>Live</span></div>
+        <h3>A whole studio included.</h3>
+        <p>Images and voice-overs from a few cents, plus 3D models and short clips. You see every price before anything starts.</p>
+      </article>
+    </div>
+    <div class="wfoot rv d6">
+      <p><b>No subscription.</b> Pay only for what you use. <span id="whyPay">Top up with crypto. Card and Telegram Stars are coming soon.</span></p>
+      <a class="btn btn-blue" href="https://t.me/OddsEnginePublicBot" target="_blank" rel="noopener">Start free on Telegram</a>
     </div>
   </div>
 </section>
@@ -831,6 +899,12 @@ body.has-auto .tiers{grid-template-columns:repeat(4,minmax(0,1fr))}
   /* Reveal */
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.15});
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  /* Spotlight-Karten: das Licht folgt dem Zeiger, auf dem Handy leuchtet die Karte beim Antippen */
+  document.querySelectorAll('.spot').forEach(function(c){
+    c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+    c.addEventListener('pointerdown',function(e){ var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); c.classList.add('lit'); setTimeout(function(){ c.classList.remove('lit'); },900); });
+  });
 
   /* Count up */
   function countTo(el, to, fmt){
@@ -1214,6 +1288,10 @@ body.has-auto .tiers{grid-template-columns:repeat(4,minmax(0,1fr))}
     if(f.options_autotrade){ var au=document.getElementById('auto'); if(au) au.hidden=false; var nu=document.getElementById('navAuto'); if(nu) nu.style.display=''; document.body.classList.add('has-auto'); }
     if(f.beat){ var gs=document.getElementById('game'); if(gs) gs.hidden=false; var ng=document.getElementById('navGame'); if(ng) ng.style.display=''; var hg=document.getElementById('heroGame'); if(hg) hg.style.display=''; var hr=document.getElementById('heroRec'); if(hr) hr.style.display='none'; }
     if(f.ai){ var na=document.getElementById('navAI'); if(na) na.style.display=''; var ap=document.getElementById('aipill'); if(ap) ap.hidden=false; }
+    /* Seit Landing v3: Live-Labels nur, wenn die Schalter wirklich an sind */
+    document.querySelectorAll('[data-live]').forEach(function(el){ var ok=el.getAttribute('data-live').split(',').every(function(k){ return !!f[k]; }); el.hidden=!ok; });
+    var wc=document.getElementById('whyCalls'), ws=document.getElementById('whySoon'); if(wc) wc.style.display=f.calls?'':'none'; if(ws) ws.style.display=f.calls?'none':'';
+    if(f.fiat){ var wp=document.getElementById('whyPay'); if(wp) wp.textContent='Top up with a card, Telegram Stars or crypto.'; }
     if(f.crypto){ var xs=document.getElementById('crypto'); if(xs) xs.hidden=false; var nc=document.getElementById('navCrypto'); if(nc) nc.style.display=''; }
   }).catch(function(){});
 })();
