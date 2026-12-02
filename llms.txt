@@ -20,3 +20,8 @@
 - Telegram bot: https://t.me/OddsEnginePublicBot
 - Main site: https://oddsengine.live
 - Rules of use: https://engine.oddsengine.live/terms/
+
+## Legal
+- Privacy: https://oddsengine.live/privacy.html
+- Terms: https://oddsengine.live/terms.html
+- Data deletion: https://oddsengine.live/data-deletion.html
